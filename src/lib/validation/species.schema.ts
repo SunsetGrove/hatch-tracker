@@ -14,3 +14,5 @@ export const speciesSchema = z.object({
 });
 
 export type SpeciesInput = z.infer<typeof speciesSchema>;
+/** Pre-coercion shape (day counts as strings) for typing the RHF form itself. */
+export type SpeciesFormInput = z.input<typeof speciesSchema>;

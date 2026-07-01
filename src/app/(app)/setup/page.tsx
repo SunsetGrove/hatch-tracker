@@ -1,11 +1,9 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { getFarmSetup } from "@/server/actions/setup";
+import { SetupForm } from "@/components/setup/setup-form";
 
-export default function SetupPage() {
+export default async function SetupPage() {
+  const { farm, eggSources } = await getFarmSetup();
+
   return (
     <div className="space-y-4">
       <div>
@@ -14,16 +12,7 @@ export default function SetupPage() {
           Farm info, incubator defaults, and the editable Egg Source list.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will let you edit your farm name, season year,
-            owner contact/notes, default incubation temp/humidity, and
-            manage the Egg Source picklist.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      <SetupForm farm={farm} eggSources={eggSources} />
     </div>
   );
 }

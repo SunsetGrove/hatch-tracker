@@ -11,6 +11,8 @@ export const farmSettingsSchema = z.object({
 });
 
 export type FarmSettingsInput = z.infer<typeof farmSettingsSchema>;
+/** Pre-coercion shape (numbers as strings) for typing the RHF form itself. */
+export type FarmSettingsFormInput = z.input<typeof farmSettingsSchema>;
 
 export const eggSourceSchema = z.object({
   label: z.string().min(1, "Label is required"),
@@ -18,3 +20,16 @@ export const eggSourceSchema = z.object({
 });
 
 export type EggSourceInput = z.infer<typeof eggSourceSchema>;
+
+/**
+ * Whole-list replace payload used by the /setup screen's editable egg-source
+ * list (add/remove/reorder client-side, then persist the full ordered list
+ * of labels in one server action call).
+ */
+export const eggSourceListSchema = z.object({
+  eggSources: z
+    .array(z.string().min(1, "Label cannot be empty"))
+    .max(50, "Too many egg sources"),
+});
+
+export type EggSourceListInput = z.infer<typeof eggSourceListSchema>;

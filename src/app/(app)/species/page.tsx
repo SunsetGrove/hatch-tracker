@@ -1,11 +1,9 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { getFarmSpecies } from "@/server/actions/species";
+import { SpeciesScreen } from "@/components/species/species-screen";
 
-export default function SpeciesPage() {
+export default async function SpeciesPage() {
+  const species = await getFarmSpecies();
+
   return (
     <div className="space-y-4">
       <div>
@@ -14,16 +12,7 @@ export default function SpeciesPage() {
           Species reference table plus general incubation tips.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will show the 10 seeded species (and any farm-custom
-            species) with their hatch/candle/lockdown/pickup day offsets and
-            temperature/humidity targets, plus a general tips panel.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      <SpeciesScreen species={species} />
     </div>
   );
 }
