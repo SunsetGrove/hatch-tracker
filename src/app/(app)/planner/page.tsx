@@ -1,31 +1,36 @@
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  listBlackouts,
+  listSpeciesOptions,
+  listStreams,
+} from "@/server/actions/planner";
+import { todayDateString } from "@/lib/calc/tray-dates";
+import { PlannerClient } from "@/components/planner/planner-client";
 
-export default function PlannerPage() {
+export default async function PlannerPage() {
+  const [blackouts, streams, species] = await Promise.all([
+    listBlackouts(),
+    listStreams(),
+    listSpeciesOptions(),
+  ]);
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">
           Annual Planner
         </h1>
         <p className="text-muted-foreground">
-          Blackout windows and recurring hatch-cycle streams.
+          Plan blackout/travel windows and recurring hatch-cycle streams. This
+          is a forward-planning tool only — it is not linked to your real
+          Active Trays.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will let you define blackout windows (travel dates
-            with a buffer) and Streams that generate a table of upcoming
-            Set/Candle/Lockdown/Hatch/Pickup cycles with conflict badges.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      <PlannerClient
+        initialBlackouts={blackouts}
+        initialStreams={streams}
+        speciesOptions={species}
+        today={todayDateString()}
+      />
     </div>
   );
 }
