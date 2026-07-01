@@ -1,29 +1,91 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { isNull, or, eq } from "drizzle-orm";
 
-export default function ArchivePage() {
+import { db } from "@/server/db";
+import { speciesRef } from "@/server/db/schema";
+import { requireFarmId } from "@/server/auth/session";
+import {
+  getArchivedBreedOptions,
+  getArchivedSeasonYearOptions,
+  getArchivedSpeciesOptions,
+  getArchivedTrays,
+  type ArchiveFilters as ArchiveFiltersInput,
+} from "@/server/actions/archive";
+import { ArchiveFilters } from "@/components/archive/archive-filters";
+import { ArchiveView } from "@/components/archive/archive-view";
+import type { SpeciesDaysLookup } from "@/components/archive/archive-table";
+
+export default async function ArchivePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const farmId = await requireFarmId();
+  const params = await searchParams;
+
+  const filters: ArchiveFiltersInput = {
+    speciesId: asString(params.speciesId),
+    breedStrain: asString(params.breedStrain),
+    seasonYear: asString(params.seasonYear)
+      ? Number(asString(params.seasonYear))
+      : undefined,
+    dateFrom: asString(params.dateFrom),
+    dateTo: asString(params.dateTo),
+  };
+
+  const [rows, speciesOptionsForFilter, breedOptions, seasonYearOptions, allSpecies] =
+    await Promise.all([
+      getArchivedTrays(filters),
+      getArchivedSpeciesOptions(),
+      getArchivedBreedOptions(),
+      getArchivedSeasonYearOptions(),
+      // Full species list (global + farm-scoped) for the edit form's
+      // species picker, not just species already present in the archive.
+      db
+        .select({
+          id: speciesRef.id,
+          name: speciesRef.name,
+          hatchDays: speciesRef.hatchDays,
+          candleDay: speciesRef.candleDay,
+          lockdownDay: speciesRef.lockdownDay,
+        })
+        .from(speciesRef)
+        .where(or(isNull(speciesRef.farmId), eq(speciesRef.farmId, farmId))),
+    ]);
+
+  const speciesDays: SpeciesDaysLookup = Object.fromEntries(
+    allSpecies.map((s) => [
+      s.id,
+      { candleDay: s.candleDay, lockdownDay: s.lockdownDay, hatchDays: s.hatchDays },
+    ])
+  );
+
   return (
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Archive</h1>
         <p className="text-muted-foreground">
-          Completed hatch batches, filterable by species/breed/season.
+          Completed hatch batches. Tap a row or card to fix a typo or correct a funnel count.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will show archived trays with the same table/card
-            duality as Active Trays, filterable by species/breed/season and
-            editable in place for corrections.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+
+      <ArchiveFilters
+        options={{
+          species: speciesOptionsForFilter,
+          breeds: breedOptions,
+          seasonYears: seasonYearOptions,
+        }}
+      />
+
+      <ArchiveView
+        rows={rows}
+        speciesDays={speciesDays}
+        speciesOptions={allSpecies.map((s) => ({ id: s.id, name: s.name }))}
+      />
     </div>
   );
+}
+
+function asString(value: string | string[] | undefined): string | undefined {
+  if (Array.isArray(value)) return value[0];
+  return value || undefined;
 }

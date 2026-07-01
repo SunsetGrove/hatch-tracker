@@ -77,3 +77,16 @@ export const trayFieldPatchSchema = z.object({
 });
 
 export type TrayFieldPatchInput = z.infer<typeof trayFieldPatchSchema>;
+
+/**
+ * Full edit-form schema for an archived tray: the same core tray fields as
+ * an active tray (Phase B's `traySchema`, minus `status` — archived trays
+ * are always operationally complete) plus the archive-only fields above.
+ * Used by the `/archive` correction dialog/sheet (fix a typo in Outcome
+ * Notes or funnel counts after the fact).
+ */
+export const archivedTrayEditSchema = traySchema
+  .omit({ status: true })
+  .merge(archiveTraySchema);
+
+export type ArchivedTrayEditInput = z.infer<typeof archivedTrayEditSchema>;
