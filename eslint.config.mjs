@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Plain CommonJS script run directly by `node` in the Docker image
+    // (no TS toolchain available at runtime there), intentionally not
+    // using ESM imports.
+    "drizzle/migrate.js",
   ]),
 ]);
 

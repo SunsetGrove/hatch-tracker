@@ -1,0 +1,22 @@
+# Dev override: bind-mounts the repo into the app container and runs
+# `pnpm dev` for hot reload, instead of the production Dockerfile build.
+#
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm db:migrate && pnpm dev"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/hatch_tracker
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-dev-secret-do-not-use-in-production}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      NODE_ENV: development
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"

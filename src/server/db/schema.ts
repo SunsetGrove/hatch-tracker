@@ -8,7 +8,6 @@ import {
   boolean,
   pgEnum,
   index,
-  uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
