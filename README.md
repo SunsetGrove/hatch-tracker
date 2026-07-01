@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hatch Tracker
 
-## Getting Started
+A web app for running a poultry hatching operation: tracking incubation batches from set date
+through hatch, archiving completed batches, rolling up hatch-rate statistics, planning future
+hatch cycles around travel/blackout dates, and logging sales of hatched birds/eggs.
 
-First, run the development server:
+Built with Next.js 16 (App Router, TypeScript), Drizzle ORM + PostgreSQL, Auth.js v5
+(Credentials), Tailwind CSS v4, and shadcn/ui.
+
+## Prerequisites
+
+- Node.js 22+
+- pnpm (`corepack enable` if you don't have it)
+- PostgreSQL 16 (locally, or via Docker)
+
+## Local development
+
+1. Copy `.env.example` to `.env` and fill in `DATABASE_URL` / `NEXTAUTH_SECRET` (generate one
+   with `openssl rand -base64 32`).
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+3. Run migrations against your Postgres instance:
+   ```bash
+   DATABASE_URL=postgres://... pnpm exec drizzle-kit migrate
+   # or, using the same runner the Docker image uses:
+   pnpm db:migrate
+   ```
+4. Seed the 10 global species reference rows:
+   ```bash
+   pnpm db:seed
+   ```
+5. Start the dev server:
+   ```bash
+   pnpm dev
+   ```
+6. Visit `http://localhost:3000/register` to create your first account (this also creates your
+   farm and seeds its default egg sources).
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start the Next.js dev server |
+| `pnpm build` | Production build |
+| `pnpm start` | Start the production server (after `pnpm build`) |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Run Vitest unit tests once |
+| `pnpm test:watch` | Run Vitest in watch mode |
+| `pnpm db:generate` | Generate a new Drizzle migration from schema changes |
+| `pnpm db:migrate` | Apply pending migrations (`drizzle/migrate.js`) |
+| `pnpm db:seed` | Seed the 10 global species reference rows (idempotent) |
+
+## Docker
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env   # fill in NEXTAUTH_SECRET
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This builds the app image (multi-stage `Dockerfile`, Next.js `output: standalone`) and starts it
+alongside a `postgres:16-alpine` service. Migrations run automatically on container start before
+the server begins serving traffic. For local development with hot reload instead of a production
+build, use:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+drizzle/                  Migrations, seed script, migration runner
+src/
+  app/
+    (auth)/login, register        Public auth pages
+    (app)/...                     Authenticated app shell + feature pages
+    api/auth/[...nextauth]/       Auth.js route handler
+  server/
+    db/                          Drizzle schema + connection
+    auth/                        Auth.js config + session helpers
+    actions/                     Server actions
+  lib/
+    calc/                        Pure calculation functions (unit tested)
+    validation/                  Zod schemas
+  components/
+    ui/                          shadcn/ui primitives
+    layout/                      App shell nav components
+tests/calc/                Vitest unit tests for src/lib/calc
+```
