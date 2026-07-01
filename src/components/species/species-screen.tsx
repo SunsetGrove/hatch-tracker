@@ -111,7 +111,9 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                 <TableHead>Inc Humidity</TableHead>
                 <TableHead>Lockdown Humidity</TableHead>
                 <TableHead>Notes</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="sticky right-0 bg-background text-right">
+                  Actions
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -135,10 +137,10 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                     <TableCell>{row.stillAirTempF ?? "-"}</TableCell>
                     <TableCell>{row.incHumidityPct ?? "-"}</TableCell>
                     <TableCell>{row.lockdownHumidityPct ?? "-"}</TableCell>
-                    <TableCell className="max-w-[240px] truncate whitespace-normal text-muted-foreground">
+                    <TableCell className="max-w-[200px] truncate whitespace-normal text-muted-foreground">
                       {row.notes ?? "-"}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="sticky right-0 bg-background text-right">
                       {isGlobal ? (
                         <Button
                           variant="outline"

@@ -1,11 +1,12 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { getActiveTrays, getTraysScreenContext } from "@/server/actions/trays";
+import { TraysScreen } from "@/components/trays/trays-screen";
 
-export default function TraysPage() {
+export default async function TraysPage() {
+  const [trays, context] = await Promise.all([
+    getActiveTrays(),
+    getTraysScreenContext(),
+  ]);
+
   return (
     <div className="space-y-4">
       <div>
@@ -16,17 +17,13 @@ export default function TraysPage() {
           The core screen — every in-progress incubation batch.
         </p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will show a dense, inline-editable table (desktop)
-            or urgency-sorted card list (mobile) of active trays, with
-            warning badges for lockdown-soon/hatch-overdue/hatch-imminent
-            and a &quot;Move to Archive&quot; action.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      <TraysScreen
+        initialTrays={trays}
+        farm={context.farm}
+        species={context.species}
+        eggSources={context.eggSources}
+        batchTrayIds={context.batchTrayIds}
+      />
     </div>
   );
 }

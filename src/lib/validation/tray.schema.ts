@@ -35,6 +35,8 @@ export const traySchema = z.object({
 });
 
 export type TrayInput = z.infer<typeof traySchema>;
+/** Pre-coercion shape (numbers as strings) for typing the RHF "New Tray" form. */
+export type TrayFormInput = z.input<typeof traySchema>;
 
 export const archiveTraySchema = z.object({
   pickupDateActual: dateStringSchema.optional().nullable(),
@@ -43,3 +45,35 @@ export const archiveTraySchema = z.object({
 });
 
 export type ArchiveTrayInput = z.infer<typeof archiveTraySchema>;
+export type ArchiveTrayFormInput = z.input<typeof archiveTraySchema>;
+
+/**
+ * Single-field inline-edit patch used by the /trays desktop table's
+ * click-to-edit cells (funnel counts, Set Date, Status). Each editable
+ * field gets its own coercion/validation rule; unknown keys are rejected.
+ */
+export const trayFieldPatchSchema = z.object({
+  field: z.enum([
+    "batchTrayId",
+    "speciesId",
+    "breedStrain",
+    "eggSource",
+    "sourceNotes",
+    "eggAgeAtSetDays",
+    "setDate",
+    "status",
+    "eggsSet",
+    "viableAtCandle",
+    "intoLockdown",
+    "hatched",
+    "deadInShell",
+    "culledWeak",
+    "incTempF",
+    "incHumidityPct",
+    "lockdownHumidityPct",
+    "notes",
+  ]),
+  value: z.union([z.string(), z.number(), z.null()]),
+});
+
+export type TrayFieldPatchInput = z.infer<typeof trayFieldPatchSchema>;
