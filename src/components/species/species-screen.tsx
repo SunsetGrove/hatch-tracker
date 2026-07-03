@@ -100,7 +100,7 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="sticky left-0 bg-background">Name</TableHead>
+                <TableHead>Name</TableHead>
                 <TableHead>Source</TableHead>
                 <TableHead>Hatch Day</TableHead>
                 <TableHead>Candle Day</TableHead>
@@ -111,9 +111,7 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                 <TableHead>Inc Humidity</TableHead>
                 <TableHead>Lockdown Humidity</TableHead>
                 <TableHead>Notes</TableHead>
-                <TableHead className="sticky right-0 bg-background text-right">
-                  Actions
-                </TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -121,9 +119,7 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                 const isGlobal = row.farmId === null;
                 return (
                   <TableRow key={row.id}>
-                    <TableCell className="sticky left-0 bg-background font-medium">
-                      {row.name}
-                    </TableCell>
+                    <TableCell className="font-medium">{row.name}</TableCell>
                     <TableCell>
                       <Badge variant={isGlobal ? "secondary" : "outline"}>
                         {isGlobal ? "Global" : "Custom"}
@@ -137,10 +133,13 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                     <TableCell>{row.stillAirTempF ?? "-"}</TableCell>
                     <TableCell>{row.incHumidityPct ?? "-"}</TableCell>
                     <TableCell>{row.lockdownHumidityPct ?? "-"}</TableCell>
-                    <TableCell className="max-w-[200px] truncate whitespace-normal text-muted-foreground">
+                    <TableCell
+                      className="max-w-[200px] truncate text-muted-foreground"
+                      title={row.notes ?? undefined}
+                    >
                       {row.notes ?? "-"}
                     </TableCell>
-                    <TableCell className="sticky right-0 bg-background text-right">
+                    <TableCell className="text-right">
                       {isGlobal ? (
                         <Button
                           variant="outline"
@@ -167,6 +166,7 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                             className="text-destructive"
                             disabled={deletingId === row.id}
                             onClick={() => handleDelete(row)}
+                            aria-label={`Delete ${row.name}`}
                           >
                             <Trash2 className="size-4" />
                           </Button>
@@ -237,6 +237,7 @@ export function SpeciesScreen({ species }: SpeciesScreenProps) {
                         className="text-destructive"
                         disabled={deletingId === row.id}
                         onClick={() => handleDelete(row)}
+                        aria-label={`Delete ${row.name}`}
                       >
                         <Trash2 className="size-4" />
                       </Button>

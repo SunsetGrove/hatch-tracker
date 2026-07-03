@@ -228,10 +228,16 @@ export function TraysTable({
                   <>
                     <TableCell>{tray.breedStrain ?? "-"}</TableCell>
                     <TableCell>{tray.eggSource ?? "-"}</TableCell>
-                    <TableCell className="max-w-[200px] truncate whitespace-normal text-muted-foreground">
+                    <TableCell
+                      className="max-w-[200px] truncate text-muted-foreground"
+                      title={tray.sourceNotes ?? undefined}
+                    >
                       {tray.sourceNotes ?? "-"}
                     </TableCell>
-                    <TableCell className="max-w-[200px] truncate whitespace-normal text-muted-foreground">
+                    <TableCell
+                      className="max-w-[200px] truncate text-muted-foreground"
+                      title={tray.notes ?? undefined}
+                    >
                       {tray.notes ?? "-"}
                     </TableCell>
                   </>
@@ -239,7 +245,12 @@ export function TraysTable({
                 <TableCell className="sticky right-0 z-10 bg-background text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="size-7">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-7"
+                        aria-label={`Actions for ${tray.batchTrayId}`}
+                      >
                         <MoreHorizontal className="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
