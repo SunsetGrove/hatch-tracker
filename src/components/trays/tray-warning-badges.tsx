@@ -23,7 +23,7 @@ export function TrayWarningBadges({ derived }: { derived: TrayDerived }) {
     badges.push(
       <Badge
         key="hatch-imminent"
-        className="border-transparent bg-green-600 text-white"
+        className="border-transparent bg-green-700 text-white"
       >
         {label}
       </Badge>
@@ -37,7 +37,7 @@ export function TrayWarningBadges({ derived }: { derived: TrayDerived }) {
     badges.push(
       <Badge
         key="lockdown-soon"
-        className="border-transparent bg-amber-500 text-white"
+        className="border-transparent bg-amber-700 text-white"
       >
         {label}
       </Badge>

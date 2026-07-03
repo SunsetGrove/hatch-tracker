@@ -4,8 +4,8 @@ import type { Tray } from "@/types";
 
 const STATUS_STYLES: Record<Tray["status"], string> = {
   active: "border-transparent bg-blue-600 text-white",
-  lockdown: "border-transparent bg-amber-500 text-white",
-  complete: "border-transparent bg-green-600 text-white",
+  lockdown: "border-transparent bg-amber-700 text-white",
+  complete: "border-transparent bg-green-700 text-white",
 };
 
 const STATUS_LABELS: Record<Tray["status"], string> = {
