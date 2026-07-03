@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
+
 import { getActiveTrays, getTraysScreenContext } from "@/server/actions/trays";
 import { TraysScreen } from "@/components/trays/trays-screen";
+
+export const metadata: Metadata = { title: "Active Trays | Hatch Tracker" };
 
 export default async function TraysPage() {
   const [trays, context] = await Promise.all([

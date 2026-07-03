@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Hatch Tracker",
+    default: "Sign In | Hatch Tracker",
+  },
+};
+
 export default function AuthLayout({
   children,
 }: {

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import {
   getSalesSummary,
   listSales,
@@ -6,6 +8,8 @@ import {
 import { SalesStatCards } from "@/components/sales/sales-stat-cards";
 import { SalesLog } from "@/components/sales/sales-log";
 import { NewSaleTrigger } from "@/components/sales/new-sale-trigger";
+
+export const metadata: Metadata = { title: "Sales | Hatch Tracker" };
 
 export default async function SalesPage() {
   const [summary, sales, species] = await Promise.all([

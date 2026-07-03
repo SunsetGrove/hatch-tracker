@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
+
 import { getFarmSpecies } from "@/server/actions/species";
 import { SpeciesScreen } from "@/components/species/species-screen";
+
+export const metadata: Metadata = { title: "Species | Hatch Tracker" };
 
 export default async function SpeciesPage() {
   const species = await getFarmSpecies();

@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
+
 import { getFarmSetup } from "@/server/actions/setup";
 import { SetupForm } from "@/components/setup/setup-form";
+
+export const metadata: Metadata = { title: "Setup | Hatch Tracker" };
 
 export default async function SetupPage() {
   const { farm, eggSources } = await getFarmSetup();

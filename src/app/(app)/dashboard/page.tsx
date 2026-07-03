@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { StatCard } from "@/components/dashboard/stat-card";
 import { RollupTable } from "@/components/dashboard/rollup-table";
 import { MonthlySummaryTable } from "@/components/dashboard/monthly-summary-table";
@@ -8,6 +10,8 @@ import {
   getDashboardStats,
   getMonthlyHatchSummary,
 } from "@/server/actions/dashboard-queries";
+
+export const metadata: Metadata = { title: "Dashboard | Hatch Tracker" };
 
 export default async function DashboardPage() {
   const [stats, bySpecies, byBreed, monthly] = await Promise.all([

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import {
   listBlackouts,
   listSpeciesOptions,
@@ -5,6 +7,8 @@ import {
 } from "@/server/actions/planner";
 import { todayDateString } from "@/lib/calc/tray-dates";
 import { PlannerClient } from "@/components/planner/planner-client";
+
+export const metadata: Metadata = { title: "Annual Planner | Hatch Tracker" };
 
 export default async function PlannerPage() {
   const [blackouts, streams, species] = await Promise.all([

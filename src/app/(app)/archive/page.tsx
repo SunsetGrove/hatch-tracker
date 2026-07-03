@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { isNull, or, eq } from "drizzle-orm";
 
 import { db } from "@/server/db";
@@ -13,6 +14,8 @@ import {
 import { ArchiveFilters } from "@/components/archive/archive-filters";
 import { ArchiveView } from "@/components/archive/archive-view";
 import type { SpeciesDaysLookup } from "@/components/archive/archive-table";
+
+export const metadata: Metadata = { title: "Archive | Hatch Tracker" };
 
 export default async function ArchivePage({
   searchParams,
@@ -80,6 +83,7 @@ export default async function ArchivePage({
         rows={rows}
         speciesDays={speciesDays}
         speciesOptions={allSpecies.map((s) => ({ id: s.id, name: s.name }))}
+        hasActiveFilters={Object.values(filters).some((v) => v !== undefined)}
       />
     </div>
   );
