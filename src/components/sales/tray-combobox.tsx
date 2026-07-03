@@ -29,6 +29,12 @@ interface TrayComboboxProps {
   /** Display label for the currently linked tray, if any (e.g. from server data on edit). */
   initialLinkedLabel?: string | null;
   disabled?: boolean;
+  /** Forwarded by FormControl (via Radix Slot) so the FormLabel's
+   * `htmlFor` actually resolves to this trigger — without accepting and
+   * applying these, the label has nothing to point at. */
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
 }
 
 /**
@@ -42,6 +48,9 @@ function TrayCombobox({
   onChange,
   initialLinkedLabel,
   disabled,
+  id,
+  "aria-describedby": ariaDescribedby,
+  "aria-invalid": ariaInvalid,
 }: TrayComboboxProps) {
   const [open, setOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
@@ -83,7 +92,10 @@ function TrayCombobox({
           type="button"
           variant="outline"
           role="combobox"
+          id={id}
           aria-expanded={open}
+          aria-describedby={ariaDescribedby}
+          aria-invalid={ariaInvalid}
           disabled={disabled}
           className="w-full justify-between font-normal"
         >
@@ -101,6 +113,7 @@ function TrayCombobox({
       <PopoverContent className="w-(--radix-popover-trigger-width) p-0">
         <Command shouldFilter={false}>
           <CommandInput
+            aria-label="Search Batch/Tray ID"
             placeholder="Search Batch/Tray ID..."
             value={search}
             onValueChange={setSearch}

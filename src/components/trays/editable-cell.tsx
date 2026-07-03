@@ -14,6 +14,12 @@ import {
 import { updateTrayField } from "@/server/actions/trays";
 import type { TrayFieldPatchInput } from "@/lib/validation/tray.schema";
 
+/** "viableAtCandle" -> "Viable At Candle" for accessible labels/announcements. */
+function humanizeField(field: string): string {
+  const spaced = field.replace(/([A-Z])/g, " $1");
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 interface EditableNumberCellProps {
   trayId: string;
   field: TrayFieldPatchInput["field"];
@@ -69,9 +75,9 @@ export function EditableNumberCell({
     return (
       <button
         type="button"
-        className="min-h-6 w-full rounded px-1 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+        className="min-h-6 w-full rounded px-1 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
         onClick={startEditing}
-        aria-label={`Edit ${field}`}
+        aria-label={`Edit ${humanizeField(field)}, currently ${value ?? "empty"}`}
       >
         {value ?? "-"}
       </button>
@@ -82,6 +88,7 @@ export function EditableNumberCell({
     <Input
       autoFocus
       type="number"
+      aria-label={humanizeField(field)}
       className="h-7 w-20 px-1 py-0"
       value={draft}
       onChange={(e) => setDraft(e.target.value)}
@@ -138,9 +145,9 @@ export function EditableDateCell({
     return (
       <button
         type="button"
-        className="min-h-6 w-full rounded px-1 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+        className="min-h-6 w-full rounded px-1 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
         onClick={startEditing}
-        aria-label="Edit set date"
+        aria-label={`Edit set date, currently ${value}`}
       >
         {value}
       </button>
@@ -151,6 +158,7 @@ export function EditableDateCell({
     <Input
       autoFocus
       type="date"
+      aria-label="Set date"
       className="h-7 w-36 px-1 py-0"
       value={draft}
       onChange={(e) => setDraft(e.target.value)}
@@ -184,7 +192,7 @@ export function EditableStatusCell({
 
   return (
     <Select value={value} onValueChange={handleChange}>
-      <SelectTrigger size="sm" className="h-7 w-28">
+      <SelectTrigger size="sm" className="h-7 w-28" aria-label="Status">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

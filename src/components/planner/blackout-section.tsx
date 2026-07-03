@@ -177,6 +177,7 @@ export function BlackoutSection({
                     <TableRow key={row.id}>
                       <TableCell>
                         <Input
+                          aria-label="Blackout name"
                           value={editDraft.name}
                           onChange={(e) =>
                             setEditDraft((d) => ({ ...d, name: e.target.value }))
@@ -186,6 +187,7 @@ export function BlackoutSection({
                       <TableCell>
                         <Input
                           type="date"
+                          aria-label="Blackout start date"
                           value={editDraft.startDate}
                           onChange={(e) =>
                             setEditDraft((d) => ({
@@ -198,6 +200,7 @@ export function BlackoutSection({
                       <TableCell>
                         <Input
                           type="date"
+                          aria-label="Blackout end date"
                           value={editDraft.endDate}
                           onChange={(e) =>
                             setEditDraft((d) => ({ ...d, endDate: e.target.value }))
@@ -209,6 +212,7 @@ export function BlackoutSection({
                           type="number"
                           min={0}
                           className="w-20"
+                          aria-label="Buffer days"
                           value={editDraft.bufferDays}
                           onChange={(e) =>
                             setEditDraft((d) => ({
@@ -285,6 +289,7 @@ export function BlackoutSection({
                     <Input
                       autoFocus
                       placeholder="Name"
+                      aria-label="Blackout name"
                       value={draft.name}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, name: e.target.value }))
@@ -294,6 +299,7 @@ export function BlackoutSection({
                   <TableCell>
                     <Input
                       type="date"
+                      aria-label="Blackout start date"
                       value={draft.startDate}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, startDate: e.target.value }))
@@ -303,6 +309,7 @@ export function BlackoutSection({
                   <TableCell>
                     <Input
                       type="date"
+                      aria-label="Blackout end date"
                       value={draft.endDate}
                       onChange={(e) =>
                         setDraft((d) => ({ ...d, endDate: e.target.value }))
@@ -314,6 +321,7 @@ export function BlackoutSection({
                       type="number"
                       min={0}
                       className="w-20"
+                      aria-label="Buffer days"
                       value={draft.bufferDays}
                       onChange={(e) =>
                         setDraft((d) => ({
@@ -385,8 +393,9 @@ export function BlackoutSection({
               return (
                 <div key={row.id} className="rounded-lg border p-3 space-y-2">
                   <div className="space-y-1">
-                    <Label>Name</Label>
+                    <Label htmlFor={`blackout-name-${row.id}`}>Name</Label>
                     <Input
+                      id={`blackout-name-${row.id}`}
                       value={editDraft.name}
                       onChange={(e) =>
                         setEditDraft((d) => ({ ...d, name: e.target.value }))
@@ -395,8 +404,9 @@ export function BlackoutSection({
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <Label>Start</Label>
+                      <Label htmlFor={`blackout-start-${row.id}`}>Start</Label>
                       <Input
+                        id={`blackout-start-${row.id}`}
                         type="date"
                         value={editDraft.startDate}
                         onChange={(e) =>
@@ -408,8 +418,9 @@ export function BlackoutSection({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label>End</Label>
+                      <Label htmlFor={`blackout-end-${row.id}`}>End</Label>
                       <Input
+                        id={`blackout-end-${row.id}`}
                         type="date"
                         value={editDraft.endDate}
                         onChange={(e) =>
@@ -419,8 +430,9 @@ export function BlackoutSection({
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <Label>Buffer days</Label>
+                    <Label htmlFor={`blackout-buffer-${row.id}`}>Buffer days</Label>
                     <Input
+                      id={`blackout-buffer-${row.id}`}
                       type="number"
                       min={0}
                       value={editDraft.bufferDays}
@@ -506,8 +518,9 @@ export function BlackoutSection({
           {adding && (
             <div className="rounded-lg border p-3 space-y-2">
               <div className="space-y-1">
-                <Label>Name</Label>
+                <Label htmlFor="blackout-name-new">Name</Label>
                 <Input
+                  id="blackout-name-new"
                   autoFocus
                   value={draft.name}
                   onChange={(e) =>
@@ -517,8 +530,9 @@ export function BlackoutSection({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <Label>Start</Label>
+                  <Label htmlFor="blackout-start-new">Start</Label>
                   <Input
+                    id="blackout-start-new"
                     type="date"
                     value={draft.startDate}
                     onChange={(e) =>
@@ -527,8 +541,9 @@ export function BlackoutSection({
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label>End</Label>
+                  <Label htmlFor="blackout-end-new">End</Label>
                   <Input
+                    id="blackout-end-new"
                     type="date"
                     value={draft.endDate}
                     onChange={(e) =>
@@ -538,8 +553,9 @@ export function BlackoutSection({
                 </div>
               </div>
               <div className="space-y-1">
-                <Label>Buffer days</Label>
+                <Label htmlFor="blackout-buffer-new">Buffer days</Label>
                 <Input
+                  id="blackout-buffer-new"
                   type="number"
                   min={0}
                   value={draft.bufferDays}

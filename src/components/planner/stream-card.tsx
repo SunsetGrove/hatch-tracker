@@ -136,21 +136,22 @@ export function StreamCard({
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="space-y-1">
-          <Label>Stream Name</Label>
+          <Label htmlFor={`stream-name-${stream.id}`}>Stream Name</Label>
           <Input
+            id={`stream-name-${stream.id}`}
             value={draft.name}
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
           />
         </div>
         <div className="space-y-1">
-          <Label>Species</Label>
+          <Label htmlFor={`stream-species-${stream.id}`}>Species</Label>
           <Select
             value={draft.speciesId}
             onValueChange={(value) =>
               setDraft((d) => ({ ...d, speciesId: value }))
             }
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger id={`stream-species-${stream.id}`} className="w-full">
               <SelectValue placeholder="Select species" />
             </SelectTrigger>
             <SelectContent>
@@ -163,8 +164,9 @@ export function StreamCard({
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>Breed / Strain</Label>
+          <Label htmlFor={`stream-breed-${stream.id}`}>Breed / Strain</Label>
           <Input
+            id={`stream-breed-${stream.id}`}
             value={draft.breedStrain}
             onChange={(e) =>
               setDraft((d) => ({ ...d, breedStrain: e.target.value }))
@@ -173,8 +175,9 @@ export function StreamCard({
           />
         </div>
         <div className="space-y-1">
-          <Label>First Set Date</Label>
+          <Label htmlFor={`stream-first-set-date-${stream.id}`}>First Set Date</Label>
           <Input
+            id={`stream-first-set-date-${stream.id}`}
             type="date"
             value={draft.firstSetDate}
             onChange={(e) =>
@@ -183,8 +186,9 @@ export function StreamCard({
           />
         </div>
         <div className="space-y-1">
-          <Label>Interval (days)</Label>
+          <Label htmlFor={`stream-interval-${stream.id}`}>Interval (days)</Label>
           <Input
+            id={`stream-interval-${stream.id}`}
             type="number"
             min={1}
             value={draft.intervalDays}
@@ -197,8 +201,9 @@ export function StreamCard({
           />
         </div>
         <div className="space-y-1">
-          <Label>Cycle Count</Label>
+          <Label htmlFor={`stream-cycle-count-${stream.id}`}>Cycle Count</Label>
           <Input
+            id={`stream-cycle-count-${stream.id}`}
             type="number"
             min={1}
             max={52}

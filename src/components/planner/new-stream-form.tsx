@@ -56,22 +56,23 @@ export function NewStreamForm({
     <div className="space-y-3 rounded-lg border p-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="space-y-1">
-          <Label>Stream Name</Label>
+          <Label htmlFor="stream-name">Stream Name</Label>
           <Input
+            id="stream-name"
             autoFocus
             value={draft.name}
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
           />
         </div>
         <div className="space-y-1">
-          <Label>Species</Label>
+          <Label htmlFor="stream-species">Species</Label>
           <Select
             value={draft.speciesId}
             onValueChange={(value) =>
               setDraft((d) => ({ ...d, speciesId: value }))
             }
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger id="stream-species" className="w-full">
               <SelectValue placeholder="Select species" />
             </SelectTrigger>
             <SelectContent>
@@ -84,8 +85,9 @@ export function NewStreamForm({
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>Breed / Strain</Label>
+          <Label htmlFor="stream-breed">Breed / Strain</Label>
           <Input
+            id="stream-breed"
             value={draft.breedStrain}
             onChange={(e) =>
               setDraft((d) => ({ ...d, breedStrain: e.target.value }))
@@ -94,8 +96,9 @@ export function NewStreamForm({
           />
         </div>
         <div className="space-y-1">
-          <Label>First Set Date</Label>
+          <Label htmlFor="stream-first-set-date">First Set Date</Label>
           <Input
+            id="stream-first-set-date"
             type="date"
             value={draft.firstSetDate}
             onChange={(e) =>
@@ -104,8 +107,9 @@ export function NewStreamForm({
           />
         </div>
         <div className="space-y-1">
-          <Label>Interval (days)</Label>
+          <Label htmlFor="stream-interval">Interval (days)</Label>
           <Input
+            id="stream-interval"
             type="number"
             min={1}
             value={draft.intervalDays}
@@ -118,8 +122,9 @@ export function NewStreamForm({
           />
         </div>
         <div className="space-y-1">
-          <Label>Cycle Count</Label>
+          <Label htmlFor="stream-cycle-count">Cycle Count</Label>
           <Input
+            id="stream-cycle-count"
             type="number"
             min={1}
             max={52}
