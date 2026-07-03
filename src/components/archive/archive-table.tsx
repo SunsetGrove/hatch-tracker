@@ -26,10 +26,12 @@ export function ArchiveTable({
   rows,
   speciesDays,
   onRowClick,
+  hasActiveFilters,
 }: {
   rows: ArchivedTrayRow[];
   speciesDays: SpeciesDaysLookup;
   onRowClick: (tray: ArchivedTrayRow) => void;
+  hasActiveFilters: boolean;
 }) {
   return (
     <div className="hidden overflow-hidden rounded-lg border lg:block">
@@ -77,7 +79,9 @@ export function ArchiveTable({
           {rows.length === 0 ? (
             <TableRow>
               <TableCell colSpan={10} className="text-muted-foreground text-center py-8">
-                No archived trays match the current filters.
+                {hasActiveFilters
+                  ? "No archived trays match the current filters."
+                  : "No archived trays yet. Completed batches will appear here once you move a tray to the archive from Active Trays."}
               </TableCell>
             </TableRow>
           ) : null}

@@ -18,15 +18,19 @@ export function ArchiveCardList({
   rows,
   speciesDays,
   onCardClick,
+  hasActiveFilters,
 }: {
   rows: ArchivedTrayRow[];
   speciesDays: SpeciesDaysLookup;
   onCardClick: (tray: ArchivedTrayRow) => void;
+  hasActiveFilters: boolean;
 }) {
   if (rows.length === 0) {
     return (
       <p className="text-muted-foreground py-8 text-center text-sm lg:hidden">
-        No archived trays match the current filters.
+        {hasActiveFilters
+          ? "No archived trays match the current filters."
+          : "No archived trays yet. Completed batches will appear here once you move a tray to the archive from Active Trays."}
       </p>
     );
   }
