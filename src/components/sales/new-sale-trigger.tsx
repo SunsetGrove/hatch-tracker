@@ -20,35 +20,11 @@ import {
 } from "@/components/ui/sheet";
 import { SaleForm, type SaleFormSpeciesOption } from "@/components/sales/sale-form";
 import { createSale } from "@/server/actions/sales";
+import { useIsDesktop } from "@/hooks/use-is-desktop";
 import type { SaleInput } from "@/lib/validation/sales.schema";
 
 interface NewSaleTriggerProps {
   species: SaleFormSpeciesOption[];
-}
-
-const DESKTOP_QUERY = "(min-width: 1024px)";
-
-function subscribeToDesktopQuery(callback: () => void) {
-  const mql = window.matchMedia(DESKTOP_QUERY);
-  mql.addEventListener("change", callback);
-  return () => mql.removeEventListener("change", callback);
-}
-
-function getIsDesktopSnapshot() {
-  return window.matchMedia(DESKTOP_QUERY).matches;
-}
-
-/** Tracks the `lg:` breakpoint (1024px) so we render exactly one of
- * Dialog/Sheet at a time instead of mounting both simultaneously. Uses
- * useSyncExternalStore (not a state-setting effect) since matchMedia is an
- * external browser API being subscribed to, not something to synchronize
- * via useEffect. */
-function useIsDesktop() {
-  return React.useSyncExternalStore(
-    subscribeToDesktopQuery,
-    getIsDesktopSnapshot,
-    () => false
-  );
 }
 
 /**
