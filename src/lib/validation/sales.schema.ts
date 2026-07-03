@@ -41,3 +41,34 @@ export const saleSchema = z.object({
 });
 
 export type SaleInput = z.infer<typeof saleSchema>;
+
+/**
+ * Partial update schema for inline-editable cells (qty / price / deposit /
+ * etc. edited one field at a time in the desktop table). All fields
+ * optional; at least one should be provided by callers.
+ */
+export const saleUpdateSchema = saleSchema.partial();
+
+export type SaleUpdateInput = z.infer<typeof saleUpdateSchema>;
+
+export const SALE_TYPE_LABELS: Record<z.infer<typeof saleTypeSchema>, string> = {
+  hatching_eggs: "Hatching Eggs",
+  day_old: "Day-Old",
+  started: "Started (1-3 wk)",
+  juvenile: "Juvenile",
+  adult: "Adult",
+  breeding_pair_trio: "Breeding Pair/Trio",
+};
+
+export const PAYMENT_METHOD_LABELS: Record<
+  z.infer<typeof paymentMethodSchema>,
+  string
+> = {
+  cash: "Cash",
+  venmo: "Venmo",
+  paypal: "PayPal",
+  square: "Square",
+  zelle: "Zelle",
+  check: "Check",
+  other: "Other",
+};

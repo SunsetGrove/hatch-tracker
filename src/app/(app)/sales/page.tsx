@@ -1,29 +1,38 @@
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  getSalesSummary,
+  listSales,
+  listSpeciesForSale,
+} from "@/server/actions/sales";
+import { SalesStatCards } from "@/components/sales/sales-stat-cards";
+import { SalesLog } from "@/components/sales/sales-log";
+import { NewSaleTrigger } from "@/components/sales/new-sale-trigger";
 
-export default function SalesPage() {
+export default async function SalesPage() {
+  const [summary, sales, species] = await Promise.all([
+    getSalesSummary(),
+    listSales(),
+    listSpeciesForSale(),
+  ]);
+
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Sales</h1>
-        <p className="text-muted-foreground">
-          Sales log with live-computed totals and balances.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Sales</h1>
+          <p className="text-muted-foreground">
+            Sales log with live-computed totals and balances.
+          </p>
+        </div>
+        <NewSaleTrigger species={species} />
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            This screen will show YTD Revenue / Birds Sold / Unpaid Balance
-            summary stats plus a sales log (table on desktop, cards on
-            mobile) with a &quot;From Hatch&quot; combobox tied to trays.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+
+      <SalesStatCards
+        ytdRevenueCents={summary.ytdRevenueCents}
+        ytdBirdsSold={summary.ytdBirdsSold}
+        unpaidBalanceCents={summary.unpaidBalanceCents}
+      />
+
+      <SalesLog sales={sales} species={species} />
     </div>
   );
 }
