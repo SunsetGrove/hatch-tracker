@@ -14,6 +14,13 @@ import { users, farms } from "@/server/db/schema";
  * the JWT session (no `authorize()` call at the edge/proxy layer).
  */
 export const authConfig = {
+  // Required for any non-Vercel deployment (this app's actual target is a
+  // self-hosted Docker container behind Coolify/Dokploy). Without this,
+  // Auth.js v5 rejects the incoming Host header on every auth request
+  // (session/providers/callback) with an "UntrustedHost" error, so no one
+  // could sign in or register at all — Vercel is the only platform Auth.js
+  // trusts a Host header on by default.
+  trustHost: true,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",

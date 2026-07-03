@@ -1,0 +1,30 @@
+# Keep the build context small and prevent host-specific artifacts from
+# leaking into the image. In particular: without this file, `COPY . .` in
+# the Dockerfile's builder stage would copy a locally-installed
+# node_modules (built for the host OS/arch, e.g. native bindings from a
+# dev machine) OVER the clean Linux node_modules already copied from the
+# `deps` stage — and would copy a populated local `.env` (real
+# DATABASE_URL/NEXTAUTH_SECRET) straight into the image.
+node_modules
+.next
+.git
+.gitignore
+
+# Local env files — real secrets should only ever arrive via runtime env
+# vars (compose `environment:`/`env_file`, Coolify/Dokploy secrets), never
+# baked into the image.
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+*.md
+.vscode
+.DS_Store
+
+# Agent worktree metadata (see repo .gitignore) — never relevant to a build.
+.worktrees
